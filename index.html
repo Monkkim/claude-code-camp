@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Camp</title>
+<meta name="description" content="터미널 하나로 아이디어를 제품으로. 4주 Claude Code 실전 교육.">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{
+  --primary:#76b900; --primary-dark:#5a8d00;
+  --canvas:#fff; --soft:#f7f7f7; --dark:#000; --elevated:#1a1a1a;
+  --hairline:#ccc; --hairline-strong:#5e5e5e;
+  --ink:#000; --body:#1a1a1a; --mute:#757575;
+  --on-dark:#fff; --on-dark-mute:rgba(255,255,255,.7);
+  --r:2px; --section:64px; --gutter:24px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",Arial,sans-serif;font-size:16px;line-height:1.5;color:var(--body);background:var(--canvas);-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.container{max-width:1280px;margin:0 auto;padding:0 var(--gutter)}
+section{padding:var(--section) 0}
+.soft{background:var(--soft)}
+.dark{background:var(--dark);color:var(--on-dark)}
+
+/* type */
+.eyebrow{font-size:14px;font-weight:700;line-height:1.43;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:8px}
+.dark .eyebrow{color:var(--primary)}
+h1{font-size:48px;font-weight:700;line-height:1.25}
+h2{font-size:36px;font-weight:700;line-height:1.25;color:var(--ink)}
+.dark h2{color:var(--on-dark)}
+h3{font-size:20px;font-weight:700;line-height:1.25;color:var(--ink)}
+.card-title{font-size:17px;font-weight:700;line-height:1.47;color:var(--ink)}
+.lead{font-size:22px;line-height:1.75}
+.sm{font-size:15px;line-height:1.67}
+.muted{color:var(--mute)}
+.section-head{margin-bottom:32px;max-width:720px}
+.section-head p{margin-top:12px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:var(--r);font:700 16px/1.25 inherit;font-family:inherit;cursor:pointer;border:0;white-space:nowrap}
+.btn-primary{background:var(--primary);color:#000}
+.btn-primary:active{background:var(--primary-dark)}
+.btn-outline{background:transparent;color:var(--ink);border:2px solid var(--primary);padding:0 13px}
+.btn-outline-dark{background:transparent;color:var(--on-dark);border:1px solid var(--on-dark)}
+.link-arrow{font-weight:700;font-size:14px;text-transform:uppercase;color:var(--primary-dark)}
+.dark .link-arrow{color:var(--primary)}
+.badge{display:inline-block;background:var(--soft);color:var(--body);font-size:12px;font-weight:700;text-transform:uppercase;padding:4px 10px;border-radius:var(--r)}
+
+/* cards */
+.card{position:relative;background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r);padding:24px}
+.card::before{content:"";position:absolute;top:-1px;left:-1px;width:12px;height:12px;background:var(--primary)}
+.card.lg{padding:32px}
+.grid{display:grid;gap:24px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+
+/* inputs */
+.form{display:flex;gap:8px;max-width:480px}
+.input{flex:1;min-width:0;height:44px;padding:0 16px;border:1px solid var(--hairline);border-radius:var(--r);font:16px inherit;font-family:inherit;background:var(--canvas);color:var(--ink)}
+.input:focus{outline:none;border:2px solid var(--primary);padding:0 15px}
+.form-msg{margin-top:8px;font-size:14px;min-height:20px;color:var(--primary)}
+
+/* nav */
+.utility{background:var(--dark);color:var(--on-dark-mute);font-size:12px;height:32px;display:flex;align-items:center;border-bottom:1px solid var(--elevated)}
+.utility .container{display:flex;justify-content:space-between;width:100%}
+.utility b{color:var(--primary)}
+.nav{position:sticky;top:0;z-index:10;background:var(--dark);color:var(--on-dark);height:64px;display:flex;align-items:center;box-shadow:0 0 5px 0 rgba(0,0,0,.3)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;width:100%;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:.06em}
+.logo i{width:16px;height:16px;background:var(--primary);display:block}
+.nav-links{display:flex;gap:32px;font-weight:700}
+.nav-links a:hover{color:var(--primary)}
+.nav-menu{display:none;position:relative}
+.nav-menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:22px}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-menu nav{position:absolute;right:0;top:52px;background:var(--elevated);border:1px solid var(--hairline-strong);min-width:200px;display:flex;flex-direction:column}
+.nav-menu nav a{padding:14px 20px;font-weight:700;border-bottom:1px solid var(--hairline-strong)}
+
+/* hero */
+.hero{padding:80px 0}
+.hero .split{grid-template-columns:5fr 6fr}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero .lead{color:var(--on-dark-mute);margin:20px 0 32px;font-size:20px}
+.hero .input{border-color:var(--hairline-strong);background:var(--elevated);color:var(--on-dark)}
+.proof{display:flex;gap:24px;margin-top:24px;font-size:14px;color:var(--on-dark-mute);flex-wrap:wrap}
+.proof b{color:var(--on-dark);font-size:18px;display:block}
+.term{position:relative;background:var(--elevated);border:1px solid var(--hairline-strong);border-radius:var(--r);font-family:var(--mono);font-size:14px;line-height:1.7}
+.term::before{content:"";position:absolute;top:-1px;right:-1px;width:16px;height:16px;background:var(--primary)}
+.term-bar{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--hairline-strong)}
+.term-bar span{width:10px;height:10px;border-radius:50%;background:var(--hairline-strong)}
+.term pre{padding:20px;min-height:320px;white-space:pre-wrap;color:#e6e6e6;font:inherit}
+.term .p{color:var(--primary)} .term .c{color:var(--mute)}
+.cursor{display:inline-block;width:8px;height:16px;background:var(--primary);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* companies */
+.logos{padding:32px 0;border-bottom:1px solid var(--hairline)}
+.logos .container{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.logos p{font-size:14px;font-weight:700;color:var(--mute)}
+.logos ul{display:flex;gap:40px;list-style:none;flex-wrap:wrap;font-weight:700;font-size:18px;color:var(--stone,#898989);letter-spacing:.02em}
+
+/* problem */
+.problem .card h3{margin:16px 0 8px}
+.problem .num{font-family:var(--mono);font-size:14px;color:var(--mute)}
+
+/* solution visual */
+.diagram{background:var(--dark);border-radius:var(--r);padding:32px;color:var(--on-dark);display:grid;gap:12px;font-family:var(--mono);font-size:14px}
+.diagram div{border:1px solid var(--hairline-strong);padding:14px 16px;display:flex;justify-content:space-between}
+.diagram div b{color:var(--primary)}
+.diagram .arrow{border:0;padding:0;justify-content:center;color:var(--mute)}
+.check{list-style:none;margin:24px 0 32px;display:grid;gap:12px}
+.check li{padding-left:28px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;background:var(--primary)}
+
+/* testimonials */
+.stars{color:var(--primary);letter-spacing:2px;font-size:14px}
+.quote{margin:12px 0 20px}
+.who{display:flex;align-items:center;gap:12px;border-top:1px solid var(--hairline);padding-top:16px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--soft);border:1px solid var(--hairline);display:grid;place-items:center;font-weight:700}
+.result{margin-left:auto;font-weight:700;color:var(--primary-dark);font-size:14px}
+
+/* features */
+.icon{width:40px;height:40px;border:2px solid var(--primary);border-radius:var(--r);display:grid;place-items:center;font-family:var(--mono);font-weight:700;color:var(--primary-dark);margin-bottom:20px}
+.feature h3{margin-bottom:8px}
+.feature .benefit{font-weight:700;color:var(--ink);margin-bottom:4px}
+.stats{margin-top:24px}
+.stat .n{font-size:36px;font-weight:700;line-height:1.25;color:var(--primary-dark)}
+
+/* steps */
+.steps{counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:20px}
+.step .k{font-family:var(--mono);font-size:14px;color:var(--primary-dark);font-weight:700}
+.step h3{margin:8px 0}
+
+/* accordion */
+.acc{border-top:1px solid var(--hairline)}
+.acc details{border-bottom:1px solid var(--hairline)}
+.acc summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;gap:16px;align-items:center;font-weight:700;font-size:18px;color:var(--ink)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:400;color:var(--mute)}
+.acc details[open] summary::after{content:"−";color:var(--primary-dark)}
+.acc .body{padding:0 0 24px;max-width:760px}
+.acc .body ul{padding-left:20px;display:grid;gap:4px}
+.week{font-family:var(--mono);font-size:13px;color:var(--mute);min-width:56px}
+
+/* final cta */
+.cta{padding:80px 0;border-top:4px solid var(--primary)}
+.cta .split{grid-template-columns:3fr 2fr}
+.price{display:flex;align-items:baseline;gap:12px;margin:20px 0 4px}
+.price b{font-size:36px}
+.price s{color:var(--mute)}
+.cta .input{border-color:var(--hairline-strong);background:var(--elevated);color:var(--on-dark)}
+.cta .form{max-width:none}
+
+/* footer */
+footer{background:var(--dark);color:var(--on-dark-mute);padding:var(--section) 0 0;border-top:1px solid var(--elevated)}
+.fcols{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:24px;padding-bottom:48px}
+.fcols h4{color:var(--on-dark);font-size:16px;margin-bottom:12px}
+.fcols ul{list-style:none;display:grid;gap:8px;font-size:15px}
+.fcols a:hover{color:var(--primary)}
+.social{display:flex;gap:8px;margin-top:20px}
+.social a{width:36px;height:36px;border-radius:50%;border:1px solid var(--hairline-strong);display:grid;place-items:center;font-size:12px;font-weight:700}
+.fine{border-top:1px solid var(--hairline-strong);padding:20px 0;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* responsive */
+@media (max-width:1024px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .fcols{grid-template-columns:repeat(3,1fr)}
+  .fcols>div:first-child{grid-column:1/-1}
+}
+@media (max-width:768px){
+  :root{--section:48px}
+  h1{font-size:36px} h2{font-size:28px}
+  .g3,.split,.hero .split,.cta .split{grid-template-columns:1fr}
+  .nav-links,.nav .btn{display:none}
+  .nav-menu{display:block}
+  .utility span:first-child{display:none}
+  .fcols{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:480px){
+  :root{--section:32px;--gutter:16px}
+  h1{font-size:32px}
+  .g4{grid-template-columns:1fr}
+  .form{flex-direction:column}
+  .hero{padding:48px 0}
+  .lead{font-size:18px}
+  .logos ul{gap:20px;font-size:15px}
+}
+/* ===== animation ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+/* hero: 로드 시 순차 등장 */
+.hero .split>div:first-child>*{animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .split>div:first-child>*:nth-child(2){animation-delay:.1s}
+.hero .split>div:first-child>*:nth-child(3){animation-delay:.2s}
+.hero .split>div:first-child>*:nth-child(4){animation-delay:.3s}
+.hero .split>div:first-child>*:nth-child(6){animation-delay:.4s}
+.hero .term{animation:fadeUp 1s .3s cubic-bezier(.2,.7,.2,1) both}
+.logo i{animation:pulse 2.4s ease-in-out infinite}
+/* 스크롤 등장 (JS가 .reveal 부여 → 화면에 들어오면 .in) */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+.step{position:relative;border-top-color:transparent}
+.step::before{content:"";position:absolute;top:-2px;left:0;right:0;height:2px;background:var(--ink);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--d,0ms) + .2s)}
+.step.reveal:not(.in)::before{transform:scaleX(0)}
+/* 호버 */
+.btn{transition:background-color .2s,color .2s,border-color .2s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-outline:hover{background:var(--primary)}
+.btn-outline-dark:hover{background:var(--on-dark);color:var(--ink)}
+/* 호버는 translate, 등장은 transform → 서로 안 덮어씀 */
+.card{transition:border-color .25s,translate .25s,opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:0s,0s,var(--d,0ms),var(--d,0ms)}
+.card:hover{border-color:var(--ink);translate:0 -4px}
+.card::before{transition:width .3s,height .3s}
+.card:hover::before{width:24px;height:24px}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-links a:hover::after{transform:scaleX(1)}
+.logos li{transition:color .2s}
+.logos li:hover{color:var(--ink)}
+.diagram div:not(.arrow){transition:border-color .2s,background-color .2s}
+.diagram div:not(.arrow):hover{border-color:var(--primary);background:var(--elevated)}
+.acc summary{transition:color .2s}
+.acc summary:hover{color:var(--primary-dark)}
+.acc details[open] .body{animation:fadeUp .4s ease both}
+.icon{transition:background-color .25s,color .25s}
+.feature:hover .icon{background:var(--primary);color:#000}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .step::before{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+
+<!-- 0. Utility + Nav -->
+<div class="utility"><div class="container"><span>4기 모집 중 · <b>12월 15일 마감</b></span><span>로그인 · 문의하기</span></div></div>
+<header class="nav">
+  <div class="container">
+    <a href="#top" class="logo"><i></i>CLAUDE CODE CAMP</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#solution">과정 소개</a><a href="#curriculum">커리큘럼</a><a href="#reviews">수강 후기</a><a href="#faq">FAQ</a>
+    </nav>
+    <a href="#apply" class="btn btn-outline-dark">수강 신청</a>
+    <details class="nav-menu">
+      <summary aria-label="메뉴 열기">☰</summary>
+      <nav aria-label="모바일 메뉴">
+        <a href="#solution">과정 소개</a><a href="#curriculum">커리큘럼</a><a href="#reviews">수강 후기</a><a href="#faq">FAQ</a><a href="#apply">수강 신청</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+<!-- 1. Hero -->
+<section class="hero dark">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">4주 완성 · 라이브 실습</p>
+      <h1>터미널 하나로,<br>아이디어를 <em>제품</em>으로.</h1>
+      <p class="lead">Claude Code를 '써보는' 수준을 넘어, 실무 프로젝트를 처음부터 배포까지 끝내는 워크플로우를 4주 만에 몸에 익힙니다.</p>
+      <form class="form js-form" novalidate>
+        <input id="hero-email" aria-label="이메일 주소" class="input" type="email" placeholder="이메일 주소" required autocomplete="email">
+        <button class="btn btn-primary">무료 설명회 신청</button>
+      </form>
+      <p class="form-msg" aria-live="polite"></p>
+      <div class="proof">
+        <div><b>1,200명+</b>누적 수강생</div>
+        <div><b>4.9 / 5.0</b>평균 만족도</div>
+        <div><b>87%</b>4주 내 프로젝트 배포</div>
+      </div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><span></span><span></span><span></span></div>
+      <pre id="term"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Companies -->
+<div class="logos">
+  <div class="container">
+    <p>이런 회사의 현직자들이 수강했습니다</p>
+    <ul><li>NORTHWIND</li><li>ACME LABS</li><li>BLUEPEAK</li><li>HANA SOFT</li><li>ORBITAL</li><li>KITE.IO</li></ul>
+  </div>
+</div>
+
+<!-- 3. Problem -->
+<section class="problem">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">혹시 이런 고민 있으신가요?</p>
+      <h2>AI 코딩 도구, 쓰고는 있는데<br>왜 결과가 안 나올까요</h2>
+    </div>
+    <div class="grid g3">
+      <article class="card lg"><span class="num">01</span><h3>결과가 매번 들쭉날쭉</h3><p class="sm">같은 요청인데 어제는 되고 오늘은 안 됩니다. 운에 맡기는 코딩은 실무에 쓸 수 없습니다.</p></article>
+      <article class="card lg"><span class="num">02</span><h3>프롬프트만 길어지고 코드는 엉망</h3><p class="sm">설명을 덧붙일수록 컨텍스트는 꼬이고, 고친 버그가 다시 살아납니다.</p></article>
+      <article class="card lg"><span class="num">03</span><h3>혼자 배우니 실무 적용이 막막</h3><p class="sm">유튜브 데모는 쉬워 보이는데, 내 프로젝트에 붙이는 순간 막힙니다.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Solution -->
+<section class="soft" id="solution">
+  <div class="container split">
+    <div class="diagram" aria-hidden="true">
+      <div><span>CLAUDE.md</span><b>규칙·맥락</b></div>
+      <div class="arrow">↓</div>
+      <div><span>Plan → Execute</span><b>계획 후 실행</b></div>
+      <div class="arrow">↓</div>
+      <div><span>Subagents · Skills · MCP</span><b>역할 분담</b></div>
+      <div class="arrow">↓</div>
+      <div><span>Hooks · Tests</span><b>자동 검증</b></div>
+    </div>
+    <div>
+      <p class="eyebrow">해결책</p>
+      <h2>프롬프트가 아니라<br>'시스템'을 설계합니다</h2>
+      <p class="lead" style="font-size:18px;margin-top:16px">Claude Code Camp는 매번 같은 품질을 내는 실전 워크플로우를 가르칩니다. 맥락 설계부터 자동 검증까지, 한 번 세팅하면 계속 쓰는 구조를 만듭니다.</p>
+      <ul class="check">
+        <li>프로젝트 규칙을 담은 CLAUDE.md로 일관된 결과</li>
+        <li>계획 → 실행 → 검증 루프로 버그 재발 방지</li>
+        <li>서브에이전트·MCP로 혼자서도 팀처럼 작업</li>
+      </ul>
+      <a href="#curriculum" class="btn btn-outline">커리큘럼 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Testimonials -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">수강 후기</p>
+      <h2>먼저 수강한 분들의 결과</h2>
+    </div>
+    <div class="grid g3">
+      <article class="card">
+        <div class="stars">★★★★★</div>
+        <p class="quote sm">"사이드 프로젝트를 2년째 미루고 있었는데, 3주 차에 실제로 배포했습니다. 계획을 먼저 세우게 하는 방식이 결정적이었어요."</p>
+        <div class="who"><span class="avatar">김</span><div><p class="card-title">김O현</p><p class="sm muted">프론트엔드 개발자</p></div><span class="result">3주 만에 배포</span></div>
+      </article>
+      <article class="card">
+        <div class="stars">★★★★★</div>
+        <p class="quote sm">"개발자가 아닌데도 팀 내부 대시보드를 직접 만들었습니다. 막힐 때마다 라이브 Q&A에서 바로 풀 수 있었던 게 컸어요."</p>
+        <div class="who"><span class="avatar">이</span><div><p class="card-title">이O진</p><p class="sm muted">PM · 비개발 직군</p></div><span class="result">사내 툴 2개 제작</span></div>
+      </article>
+      <article class="card">
+        <div class="stars">★★★★★</div>
+        <p class="quote sm">"Hooks와 테스트 자동화를 붙이고 나서 리뷰 시간이 체감상 절반으로 줄었습니다. 팀 전체에 도입했어요."</p>
+        <div class="who"><span class="avatar">박</span><div><p class="card-title">박O우</p><p class="sm muted">백엔드 리드</p></div><span class="result">리뷰 시간 −50%</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Features / Benefits -->
+<section class="soft">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">배우는 것</p>
+      <h2>혜택부터, 기능은 그다음</h2>
+      <p class="muted">각 모듈은 '무엇을 얻는지'에서 출발해 '어떻게 하는지'로 내려갑니다.</p>
+    </div>
+    <div class="grid g4">
+      <article class="card lg feature"><div class="icon">.md</div><p class="benefit">매번 같은 품질</p><h3>CLAUDE.md 설계</h3><p class="sm muted">프로젝트 규칙·맥락을 문서로 고정해 결과 편차를 줄입니다.</p></article>
+      <article class="card lg feature"><div class="icon">&gt;_</div><p class="benefit">혼자서도 팀처럼</p><h3>서브에이전트 · 스킬</h3><p class="sm muted">리서치·구현·리뷰를 역할별 에이전트로 나눠 병렬로 처리합니다.</p></article>
+      <article class="card lg feature"><div class="icon">{ }</div><p class="benefit">도구를 하나로</p><h3>MCP 연동</h3><p class="sm muted">브라우저·DB·노션·깃허브를 연결해 터미널에서 모두 다룹니다.</p></article>
+      <article class="card lg feature"><div class="icon">⚙</div><p class="benefit">실수는 자동으로 차단</p><h3>Hooks 자동화</h3><p class="sm muted">포맷·테스트·검증을 훅으로 걸어 사람이 놓치는 걸 막습니다.</p></article>
+    </div>
+    <div class="grid g3 stats">
+      <div class="card lg stat"><p class="n">3×</p><p>수강 전 대비 기능 개발 속도</p></div>
+      <div class="card lg stat"><p class="n">87%</p><p>4주 내 개인 프로젝트 배포율</p></div>
+      <div class="card lg stat"><p class="n">24h</p><p>질문 응답 보장 시간</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. How It Works -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">진행 방식</p>
+      <h2>딱 3단계면 됩니다</h2>
+    </div>
+    <div class="grid g3 steps">
+      <div class="step"><span class="k">STEP 01</span><h3>설치 · 셋업</h3><p class="sm muted">첫 주에 Claude Code 설치부터 나만의 CLAUDE.md, 기본 훅까지 세팅합니다.</p></div>
+      <div class="step"><span class="k">STEP 02</span><h3>실전 프로젝트 빌드</h3><p class="sm muted">2–3주 차에 내 아이디어로 실제 서비스를 만듭니다. 매주 라이브 코드 리뷰.</p></div>
+      <div class="step"><span class="k">STEP 03</span><h3>배포 · 자동화</h3><p class="sm muted">마지막 주에 배포하고, 반복 작업을 에이전트와 훅으로 자동화합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Curriculum -->
+<section class="soft" id="curriculum">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">커리큘럼</p>
+      <h2>4주 커리큘럼</h2>
+      <p class="muted">주 2회 라이브(각 2시간) + 과제 + 1:1 피드백</p>
+    </div>
+    <div class="acc">
+      <details open><summary><span class="week">WEEK 1</span>기초와 환경 설계</summary><div class="body"><ul><li>Claude Code 설치, 인증, 기본 명령</li><li>CLAUDE.md 작성법과 컨텍스트 관리</li><li>Plan 모드로 계획 먼저 세우기</li></ul></div></details>
+      <details><summary><span class="week">WEEK 2</span>실전 빌드 I — 프론트엔드</summary><div class="body"><ul><li>디자인 레퍼런스로 랜딩페이지 만들기</li><li>브라우저 MCP로 화면 직접 검증</li><li>Git 워크플로우와 커밋 습관</li></ul></div></details>
+      <details><summary><span class="week">WEEK 3</span>실전 빌드 II — 백엔드 · 데이터</summary><div class="body"><ul><li>API·DB 연결, 인증 붙이기</li><li>서브에이전트로 구현·리뷰 분리</li><li>테스트 주도로 버그 재발 막기</li></ul></div></details>
+      <details><summary><span class="week">WEEK 4</span>배포와 자동화</summary><div class="body"><ul><li>Vercel 배포, 환경 변수 관리</li><li>Hooks·스킬로 반복 작업 자동화</li><li>데모데이 — 결과물 발표와 피드백</li></ul></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Objection Handling -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">자주 묻는 질문</p>
+      <h2>신청 전에 궁금한 것들</h2>
+    </div>
+    <div class="acc">
+      <details><summary>개발 경험이 없어도 따라갈 수 있나요?</summary><div class="body"><p>네. 수강생의 약 30%가 비개발 직군입니다. 1주 차에 필요한 터미널 기초를 함께 다루고, 막히면 라이브 Q&A와 커뮤니티에서 바로 도와드립니다.</p></div></details>
+      <details><summary>Claude 유료 요금제가 필요한가요?</summary><div class="body"><p>Claude Code 사용을 위해 Pro 이상 요금제 또는 API 크레딧이 필요합니다. 수강 시작 전 어떤 요금제가 맞는지 안내해 드립니다.</p></div></details>
+      <details><summary>환불 규정은 어떻게 되나요?</summary><div class="body"><p>1주 차 수업이 끝나기 전까지 100% 환불해 드립니다. 이후에는 남은 기간에 비례해 환불합니다.</p></div></details>
+      <details><summary>라이브를 놓치면 다시 볼 수 있나요?</summary><div class="body"><p>모든 라이브는 녹화되어 당일 안에 업로드되며, 수료 후 6개월간 다시 볼 수 있습니다.</p></div></details>
+      <details><summary>수료증이 발급되나요?</summary><div class="body"><p>과제 80% 이상 제출과 데모데이 발표를 마치면 수료증을 발급해 드립니다.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Final CTA -->
+<section class="cta dark" id="apply">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">4기 · 2026년 1월 5일 개강</p>
+      <h2>미루던 그 프로젝트,<br>이번 4주 안에 끝내세요</h2>
+      <div class="price"><b>₩390,000</b><s>₩590,000</s></div>
+      <p style="color:var(--on-dark-mute)">얼리버드 마감까지 남은 자리 <b style="color:var(--primary)">12석</b> · 12월 15일 마감</p>
+    </div>
+    <div>
+      <form class="form js-form" novalidate>
+        <input id="cta-email" aria-label="이메일 주소" class="input" type="email" placeholder="이메일 주소" required autocomplete="email">
+        <button class="btn btn-primary">지금 신청하기</button>
+      </form>
+      <p class="form-msg" aria-live="polite"></p>
+      <p class="sm" style="color:var(--on-dark-mute)">신청 후 24시간 안에 결제 안내 메일을 보내드립니다.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 11. Footer -->
+<footer>
+  <div class="container">
+    <div class="fcols">
+      <div>
+        <a href="#top" class="logo" style="color:var(--on-dark)"><i></i>CLAUDE CODE CAMP</a>
+        <p class="sm" style="margin-top:12px;max-width:280px">터미널 하나로 아이디어를 제품으로 만드는 4주 실전 교육.</p>
+        <div class="social"><a href="#" aria-label="YouTube">YT</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Threads">TH</a></div>
+      </div>
+      <div><h4>과정</h4><ul><li><a href="#solution">과정 소개</a></li><li><a href="#curriculum">커리큘럼</a></li><li><a href="#apply">수강 신청</a></li></ul></div>
+      <div><h4>리소스</h4><ul><li><a href="#">무료 가이드</a></li><li><a href="#">블로그</a></li><li><a href="#">뉴스레터</a></li></ul></div>
+      <div><h4>커뮤니티</h4><ul><li><a href="#reviews">수강 후기</a></li><li><a href="#">디스코드</a></li><li><a href="#">데모데이</a></li></ul></div>
+      <div><h4>지원</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#">문의하기</a></li><li><a href="#">기업 교육</a></li></ul></div>
+    </div>
+    <div class="fine"><span>© 2026 Claude Code Camp. 본 과정은 Anthropic과 제휴 관계가 없는 독립 교육 과정입니다.</span><span>이용약관 · 개인정보처리방침 · 환불규정</span></div>
+  </div>
+</footer>
+
+<script>
+// Hero 터미널 타이핑
+(function(){
+  var lines=[
+    ['p','$ '],['','claude\n'],
+    ['c','╭ Claude Code\n'],
+    ['p','> '],['','랜딩페이지 만들어줘. 디자인은 DESIGN.md 참고\n\n'],
+    ['c','● Plan 작성 중…\n'],
+    ['','  1. 섹션 구조 설계 (Hero → CTA)\n  2. 디자인 토큰 적용\n  3. 반응형 · 접근성 점검\n\n'],
+    ['c','● index.html 생성 '],['p','✓\n'],
+    ['c','● 브라우저에서 화면 검증 '],['p','✓\n\n'],
+    ['','완료. 로컬에서 열어 확인하세요.\n']
+  ];
+  var el=document.getElementById('term');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function span(cls,t){var s=document.createElement('span');if(cls)s.className=cls;s.textContent=t;el.appendChild(s);return s}
+  var cur=document.createElement('span');cur.className='cursor';
+  if(reduce){lines.forEach(function(l){span(l[0],l[1])});el.appendChild(cur);return}
+  var i=0,j=0,s=null;
+  (function tick(){
+    if(i>=lines.length){el.appendChild(cur);return}
+    if(!s)s=span(lines[i][0],'');
+    s.textContent+=lines[i][1][j++];
+    el.appendChild(cur);
+    if(j>=lines[i][1].length){i++;j=0;s=null}
+    setTimeout(tick,22);
+  })();
+})();
+
+// 스크롤 등장 + 숫자 카운트업
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var targets='main section:not(.hero) .section-head, main section:not(.hero) .split>div, .card, .step, .acc details, .diagram>div, .logos p, .logos li, .fcols>div';
+  document.querySelectorAll(targets).forEach(function(el){
+    var sib=Array.prototype.indexOf.call(el.parentNode.children,el);
+    el.classList.add('reveal');
+    el.style.setProperty('--d',Math.min(sib,6)*80+'ms');
+  });
+  function countUp(el){
+    var src=el.textContent,m=src.match(/[\d.,]+/);if(!m)return;
+    var raw=m[0],end=parseFloat(raw.replace(/,/g,'')),dec=(raw.split('.')[1]||'').length,t0=null;
+    function fmt(v){return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})}
+    (function step(t){
+      t0=t0||t;var p=Math.min((t-t0)/1400,1),e=1-Math.pow(1-p,3);
+      el.textContent=src.replace(raw,fmt(end*e));
+      if(p<1)requestAnimationFrame(step);else el.textContent=src;
+    })(performance.now());
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.n,.proof b').forEach(countUp);
+      io.unobserve(e.target);
+    });
+  },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  // hero 수치는 로드 직후 카운트
+  setTimeout(function(){document.querySelectorAll('.proof b').forEach(countUp)},500);
+})();
+
+// 이메일 폼 (백엔드 없음: 화면 메시지만)
+document.querySelectorAll('.js-form').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var input=f.querySelector('input'),msg=f.nextElementSibling;
+    if(!input.checkValidity()){msg.style.color='#e52020';msg.textContent='올바른 이메일 주소를 입력해 주세요.';input.focus();return}
+    msg.style.color='';msg.textContent='신청 완료! '+input.value+' 로 안내 메일을 보내드릴게요.';
+    f.reset();
+  });
+});
+</script>
+</body>
+</html>
