@@ -13,7 +13,7 @@ Claude Code 교육 과정("CLAUDE CODE CAMP") 소개 랜딩페이지. 빌드 도
 ## 구조 (index.html 한 파일 안)
 - 섹션 순서는 "Landing page Anatomy"를 따름: nav → hero → logos → problem → solution → testimonials → features/stats → how it works → curriculum → FAQ → final CTA(`#apply`) → footer
 - CSS: 디자인 토큰(`:root` 변수) → 공통 컴포넌트(`.btn-*`, `.card`, `.eyebrow`) → 섹션별 → 반응형(1024/768/480) → 애니메이션 블록 순
-- JS 3덩어리: hero 터미널 타이핑(`#term`), 스크롤 등장 + 숫자 카운트업(IntersectionObserver), 이메일 폼(`.js-form`)
+- JS 4덩어리: hero 터미널 타이핑(`#term`), 스크롤 등장 + 숫자 카운트업(IntersectionObserver), 이메일 폼(`.js-form`), 챗봇(`#chat`, 오른쪽 아래 런처)
 
 ## 디자인 규칙 (NVIDIA 스타일 디자인 시스템 차용)
 - 강조색은 그린 `--primary #76b900` 하나만. 한 화면에 초록 채움 버튼은 1개까지, 나머지는 `.btn-outline` / `.btn-outline-dark`
@@ -26,5 +26,6 @@ Claude Code 교육 과정("CLAUDE CODE CAMP") 소개 랜딩페이지. 빌드 도
 - `.reveal` 클래스는 JS가 붙임. 그래서 JS가 없거나 reduced-motion이면 콘텐츠가 그대로 보임. 새 요소를 등장 애니메이션 대상에 넣으려면 JS의 `targets` 셀렉터에 추가
 - 카드 호버는 `translate`, 스크롤 등장은 `transform`을 씀. 같은 속성으로 합치면 등장 지연(`--d`)이 사라짐
 - 카운트업은 `.n`, `.proof b` 텍스트의 첫 숫자만 애니메이션함(쉼표·소수점 유지)
+- 챗봇 응답은 임시(키워드 정규식 `RULES` → 고정 답). 실제 AI로 바꿀 땐 `getAnswer(q)`만 교체(Promise<string> 반환). 답 내용은 페이지의 가격·일정·FAQ와 맞춰야 함
 - 폼은 백엔드 없이 화면 메시지만 띄움. 실제 접수에는 별도 연동 필요
 - 후기·가격·수강생 수·회사명·일정은 모두 샘플. 실제 정보로 바꾸기 전에는 실제 모집용이 아님
