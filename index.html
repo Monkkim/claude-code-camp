@@ -596,10 +596,16 @@ document.querySelectorAll('.js-form').forEach(function(f){
     [/안녕|하이|hello|hi\b/i,'안녕하세요! Claude Code Camp에 대해 궁금한 걸 물어보세요.']
   ];
   var FALLBACK='아직 답하기 어려운 질문이에요. 페이지 하단의 "문의하기"로 남겨 주시면 담당자가 답해 드릴게요.';
-  // 실제 AI로 바꿀 때 이 함수만 교체 (Promise<string>을 돌려주면 됨)
+  function ruleAnswer(q){
+    for(var i=0;i<RULES.length;i++)if(RULES[i][0].test(q))return RULES[i][1];
+    return FALLBACK;
+  }
+  // AI 답변: /api/chat(OpenRouter) 호출. 키가 없거나 실패하면 키워드 답으로 대체
   function getAnswer(q){
-    for(var i=0;i<RULES.length;i++)if(RULES[i][0].test(q))return Promise.resolve(RULES[i][1]);
-    return Promise.resolve(FALLBACK);
+    return fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})})
+      .then(function(r){return r.ok?r.json():Promise.reject(r.status)})
+      .then(function(d){return d.answer||Promise.reject('empty')})
+      .catch(function(){return ruleAnswer(q)});
   }
   var launch=document.getElementById('chat-launch'),panel=document.getElementById('chat'),
       log=document.getElementById('chat-log'),form=document.getElementById('chat-form'),
